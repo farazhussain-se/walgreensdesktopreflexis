@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflexis My Work - Walgreens</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #2563a8 0%, #1e4d8b 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        .user-info {
+            font-size: 14px;
+            text-align: right;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            background: #2563a8;
+            display: flex;
+            padding: 0 20px;
+            border-bottom: 2px solid #1e4d8b;
+        }
+
+        .nav-tab {
+            padding: 12px 25px;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #2563a8;
+            font-weight: 500;
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e31837;
+        }
+
+        /* Calendar Header */
+        .calendar-controls {
+            background: white;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .month-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .month-btn {
+            background: #2563a8;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .month-btn:hover {
+            background: #1e4d8b;
+        }
+
+        .current-month {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #e31837;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #c01530;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2563a8;
+            border: 2px solid #2563a8;
+            padding: 8px 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #2563a8;
+            color: white;
+        }
+
+        /* Calendar Week View */
+        .week-calendar {
+            display: flex;
+            background: #f8f9fa;
+            padding: 10px 20px;
+            overflow-x: auto;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .day-cell {
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+            padding: 10px 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-radius: 4px;
+        }
+
+        .day-cell:hover {
+            background: rgba(37, 99, 168, 0.1);
+        }
+
+        .day-cell.active {
+            background: #2563a8;
+            color: white;
+        }
+
+        .day-number {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .week-label {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .day-cell.active .week-label {
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Tasks Section */
+        .tasks-section {
+            padding: 20px;
+        }
+
+        .view-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .view-icon {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2563a8;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .filter-btn {
+            margin-left: auto;
+            background: transparent;
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            border-color: #2563a8;
+            color: #2563a8;
+        }
+
+        /* Task Items */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: #e0e0e0;
+        }
+
+        .task-item {
+            background: white;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: grid;
+            grid-template-columns: 60px 1fr 200px 150px;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .task-item:hover {
+            background: #f8f9fa;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .task-icon {
+            width: 40px;
+            height: 40px;
+            background: #2563a8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .task-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .task-time {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .task-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .task-assignment {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .task-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .task-status {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-reviewed {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status-progress {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .action-link {
+            color: #2563a8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .action-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Absence Widget */
+        .absence-widget {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .widget-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .widget-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .alert-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+
+        .alert-icon {
+            display: inline-block;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .task-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .task-status {
+                align-items: flex-start;
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">REFLEXIS</div>
+                <div class="app-title">My Work</div>
+            </div>
+            <div class="user-info">
+                <div>SM100</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab" onclick="switchTab('incoming')">Incoming</button>
+            <button class="nav-tab" onclick="switchTab('calendar')">Calendar</button>
+            <button class="nav-tab" onclick="switchTab('messaging')">Messaging</button>
+            <button class="nav-tab" onclick="switchTab('smart-search')">Smart Search</button>
+            <button class="nav-tab active" onclick="switchTab('corporate-tasks')">Corporate Tasks</button>
+        </div>
+
+        <!-- Main Content -->
+        <div id="content-area">
+            <!-- Corporate Tasks View (Default) -->
+            <div id="corporate-tasks-view">
+                <div class="calendar-controls">
+                    <div class="calendar-header">
+                        <div class="month-selector">
+                            <button class="month-btn" onclick="previousMonth()">◀</button>
+                            <span class="current-month">April 2016</span>
+                            <button class="month-btn" onclick="nextMonth()">▶</button>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-secondary" onclick="showFilters()">Filter</button>
+                            <button class="btn-primary" onclick="showHowDoI()">How do I</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-calendar">
+                    <div class="day-cell" onclick="selectDay(this)">
+                        <div class="day-number">31</div>
+                        <div class="week-label">Week 14</div>
+                    </div>
+                    <div class="day-cell active" onclick="selectDay(this)">
+                        <div class="day-number">01</div>
+                        <div class="week-label">Week 15</div>
+                    </div>
+                    <div class="day-cell" onclick="selectDay(this)">
+                        <div class="day-number">02</div>
+                        <div class="week-label">Week 15</div>
+                    </div>
+                    <div class="day-cell" onclick="selectDay(this)">
+                        <div class="day-number">03</div>
+                        <div class="week-label">Week 15</div>
+                    </div>
+                    <div class="day-cell" onclick="selectDay(this)">
+                        <div class="day-number">04</div>
+                        <div class="week-label">Week 15</div>
+                    </div>
+                    <div class="day-cell" onclick="selectDay(this)">
+                        <div class="day-number">05</div>
+                        <div class="week-label">Week 16</div>
+                    </div>
+                    <div class="day-cell" onclick="selectDay(this)">
+                        <div class="day-number">06</div>
+                        <div class="week-label">Week 16</div>
+                    </div>
+                </div>
+
+                <div class="tasks-section">
+                    <div class="view-selector">
+                        <div class="view-icon">
+                            <span>📋</span>
+                            <span>Today</span>
+                        </div>
+                        <button class="filter-btn" onclick="showFilters()">
+                            <span>⚙</span>
+                            <span>Filter</span>
+                        </button>
+                    </div>
+
+                    <div class="task-list">
+                        <div class="task-item" onclick="openTask('remove-product')">
+                            <div class="task-icon">i</div>
+                            <div class="task-info">
+                                <div class="task-time">8:38 am | 04/11/2016</div>
+                                <div class="task-title">Please remove product from the salesfloor</div>
+                                <div class="task-assignment">Assigned To: Department 4 - Unit Manager</div>
+                            </div>
+                            <div class="task-meta">
+                                <div>Due by: 04/11/2016</div>
+                                <div>Effort: 0h 0m</div>
+                            </div>
+                            <div class="task-status">
+                                <span class="status-badge status-reviewed">Reviewed</span>
+                                <a href="#" class="action-link" onclick="event.stopPropagation(); actNow('remove-product')">Act Now</a>
+                            </div>
+                        </div>
+
+                        <div class="task-item" onclick="openTask('promo-packages')">
+                            <div class="task-icon">i</div>
+                            <div class="task-info">
+                                <div class="task-time">5:54 am | 04/19/2016</div>
+                                <div class="task-title">Receive the promo packages</div>
+                                <div class="task-assignment">Assigned To: Store - Unit Manager</div>
+                            </div>
+                            <div class="task-meta">
+                                <div>Due by: 05/20/2016</div>
+                                <div>Effort: 0h 30m</div>
+                            </div>
+                            <div class="task-status">
+                                <span class="status-badge status-progress">In Progress</span>
+                                <a href="#" class="action-link" onclick="event.stopPropagation(); actNow('promo-packages')">How Do I</a>
+                            </div>
+                        </div>
+
+                        <div class="task-item" onclick="openTask('benefits')">
+                            <div class="task-icon">i</div>
+                            <div class="task-info">
+                                <div class="task-time">4:24 am | 04/08/2016</div>
+                                <div class="task-title">Employee Benefit Enrolllment_April</div>
+                                <div class="task-assignment">Assigned To: Store - Unit Manager</div>
+                            </div>
+                            <div class="task-meta">
+                                <div>Due by: 04/16/2016</div>
+                                <div>Effort: 0h 0m</div>
+                            </div>
+                            <div class="task-status">
+                                <span class="status-badge status-reviewed">Reviewed</span>
+                            </div>
+                        </div>
+
+                        <div class="task-item" onclick="openTask('product-testing')">
+                            <div class="task-icon">i</div>
+                            <div class="task-info">
+                                <div class="task-time">7:10 pm | 04/07/2016</div>
+                                <div class="task-title">FYI - Testing Product Details</div>
+                                <div class="task-assignment">Assigned To: Store - Unit Manager</div>
+                            </div>
+                            <div class="task-meta">
+                                <div>Due by: 04/16/2016</div>
+                                <div>Effort: 0h 0m</div>
+                            </div>
+                            <div class="task-status">
+                                <span class="status-badge status-reviewed">Reviewed</span>
+                            </div>
+                        </div>
+
+                        <div class="task-item" onclick="openTask('hot-dog')">
+                            <div class="task-icon">i</div>
+                            <div class="task-info">
+                                <div class="task-time">4:27 am | 04/08/2016</div>
+                                <div class="task-title">FYI-Free Hot Dog Promo</div>
+                                <div class="task-assignment">Assigned To: Store - Unit Manager</div>
+                            </div>
+                            <div class="task-meta">
+                                <div>Due by: 04/14/2016</div>
+                                <div>Effort: 0h 0m</div>
+                            </div>
+                            <div class="task-status">
+                                <span class="status-badge status-reviewed">Reviewed</span>
+                            </div>
+                        </div>
+
+                        <div class="task-item" onclick="openTask('leadership')">
+                            <div class="task-icon">i</div>
+                            <div class="task-info">
+                                <div class="task-time">1:40 pm | 04/18/2016</div>
+                                <div class="task-title">Leadership Meeting and Training</div>
+                                <div class="task-assignment">Assigned To: Management - Unit Manager</div>
+                            </div>
+                            <div class="task-meta">
+                                <div>Due by: 04/27/2016</div>
+                                <div>Effort: 0h 0m</div>
+                            </div>
+                            <div class="task-status">
+                                <span class="status-badge status-reviewed">Reviewed</span>
+                            </div>
+                        </div>
+
+                        <div class="task-item" onclick="openTask('conference')">
+                            <div class="task-icon">i</div>
+                            <div class="task-info">
+                                <div class="task-time">5:14 pm | 04/20/2016</div>
+                                <div class="task-title">Pittsburgh Market Conference Calls</div>
+                                <div class="task-assignment">Assigned To: Store - Unit Manager</div>
+                            </div>
+                            <div class="task-meta">
+                                <div>Due by: 04/21/2016</div>
+                                <div>Effort: 0h 0m</div>
+                            </div>
+                            <div class="task-status">
+                                <span class="status-badge status-reviewed">Reviewed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Absences View -->
+            <div id="absences-view" style="display: none;">
+                <div class="tasks-section">
+                    <div class="absence-widget">
+                        <h2 class="widget-title">My Absences</h2>
+                        <h3 class="widget-title" style="font-size: 18px; margin-top: 20px;">Absence Balance</h3>
+                        <p class="widget-description">When user visits this page, their absence balances will be presented here.</p>
+                        <div class="alert-box">
+                            <span class="alert-icon">⚠</span>
+                            No data will be displayed in this widget as no linked account has this feature enabled. Please contact your administrator to check if the this feature can be activated.
+                        </div>
+                    </div>
+
+                    <div class="absence-widget">
+                        <h3 class="widget-title">Absences</h3>
+                        <p class="widget-description">When user visits this page, list of their past and future absences will be presented here.</p>
+                        <div class="alert-box">
+                            <span class="alert-icon">⚠</span>
+                            No data will be displayed in this widget as no linked account has this feature enabled. Please contact your administrator to check if the this feature can be activated.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Detail Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Task Details</div>
+            <div class="modal-body" id="modal-body">
+                Task details will appear here.
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn-primary" onclick="completeTask()">Complete Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'corporate-tasks';
+
+        function switchTab(tab) {
+            // Update tab styling
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update content
+            currentTab = tab;
+            
+            if (tab === 'incoming') {
+                document.getElementById('corporate-tasks-view').style.display = 'block';
+                document.getElementById('absences-view').style.display = 'none';
+            } else if (tab === 'calendar') {
+                document.getElementById('corporate-tasks-view').style.display = 'none';
+                document.getElementById('absences-view').style.display = 'block';
+            } else if (tab === 'corporate-tasks') {
+                document.getElementById('corporate-tasks-view').style.display = 'block';
+                document.getElementById('absences-view').style.display = 'none';
+            } else {
+                alert(`Navigating to ${tab.replace('-', ' ').toUpperCase()} section...`);
+            }
+        }
+
+        function selectDay(element) {
+            document.querySelectorAll('.day-cell').forEach(cell => cell.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function previousMonth() {
+            alert('Loading previous month...');
+        }
+
+        function nextMonth() {
+            alert('Loading next month...');
+        }
+
+        function showFilters() {
+            alert('Filter options:\n- Status\n- Assignment\n- Due Date\n- Priority');
+        }
+
+        function showHowDoI() {
+            alert('How Do I:\n- Complete a task\n- Reassign a task\n- Request more time\n- View task history');
+        }
+
+        function openTask(taskId) {
+            const taskDetails = {
+                'remove-product': {
+                    title: 'Please remove product from the salesfloor',
+                    description: 'This task requires immediate attention. Remove the specified product from the salesfloor and update inventory accordingly.',
+                    dueDate: '04/11/2016',
+                    assignedTo: 'Department 4 - Unit Manager'
+                },
+                'promo-packages': {
+                    title: 'Receive the promo packages',
+                    description: 'Promotional packages have arrived. Verify contents, log receipt, and prepare for display according to planogram.',
+                    dueDate: '05/20/2016',
+                    assignedTo: 'Store - Unit Manager'
+                }
+            };
+
+            const task = taskDetails[taskId] || {
+                title: 'Task Information',
+                description: 'This is a simulated task. In the live system, full task details and workflows would be available here.',
+                dueDate: 'N/A',
+                assignedTo: 'N/A'
+            };
+
+            document.getElementById('modal-body').innerHTML = `
+                <h3 style="margin-bottom: 10px;">${task.title}</h3>
+                <p style="margin-bottom: 15px;">${task.description}</p>
+                <p><strong>Due Date:</strong> ${task.dueDate}</p>
+                <p><strong>Assigned To:</strong> ${task.assignedTo}</p>
+            `;
+
+            document.getElementById('task-modal').classList.add('active');
+        }
+
+        function actNow(taskId) {
+            alert(`Acting on task: ${taskId}\n\nThis would launch the task workflow in the full application.`);
+        }
+
+        function closeModal() {
+            document.getElementById('task-modal').classList.remove('active');
+        }
+
+        function completeTask() {
+            alert('Task marked as complete!\n\nIn the live system, this would update the task status and notify relevant stakeholders.');
+            closeModal();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('task-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
